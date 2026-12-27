@@ -46,6 +46,20 @@ The project declares Wrangler in the 3.5.1 version range. Review the old code fo
 
 `GET /<slug>` looks up and redirects a link. The example describes the API only; do not send write requests to an instance you do not operate.
 
+## Verify one short link in an isolated local instance
+
+```bash
+git clone https://github.com/ksda9001/urls.git
+cd urls
+npm install
+```
+
+Compare the Wrangler binding script in [package.json](package.json) with the `DB` variable used by the Functions. Initialize only a fresh isolated test database after checking that it has no existing data. Do not execute `npm run d1` on a deployed database.
+
+Try `npm run dev` for local emulation. Open the local address printed by Wrangler, then submit `https://example.com/` on your own test instance. The expected result is a clickable short link; opening it should redirect to example.com. If the DB binding is missing, inspect the local emulation and variable name, rather than connecting production D1 as a temporary workaround.
+
+A public-deployment security review is outstanding. Do not use sign-in links, password-reset links or private user information as test data.
+
 ## Privacy and status
 
 The existing implementation records some network access metadata, including IP addresses, user agents and referrers. Operators should review disclosure, retention and data-access permissions; avoid submitting sensitive URLs to a public shortening service. Input validation, management authentication, abuse defenses and database operations need security review before any public production use. No deployment, database recreation or live API write test was performed in this documentation pass.
@@ -53,3 +67,4 @@ The existing implementation records some network access metadata, including IP a
 ## License
 
 [MIT](LICENSE). Cicero is retained as the original package author; the license contains Norns Interactive attribution.
+
